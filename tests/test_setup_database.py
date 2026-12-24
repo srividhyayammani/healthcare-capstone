@@ -19,6 +19,7 @@ def valid_visits(tmp_path):
         "dept": ["Cardiology", "ENT", "ENT"],
         "diag_desc": ["A", "B", "B"],
         "cost": [100, 200, 150],
+        "readmitted_30d": [0, 1, 0],
     }).to_csv(path, index=False)
     return path
 
@@ -49,6 +50,30 @@ def test_load_visits_rejects_invalid_dates(valid_visits):
     frame.loc[0, "visit_date"] = "not-a-date"
     frame.to_csv(valid_visits, index=False)
     with pytest.raises(ValueError, match="invalid dates"):
+        load_visits(valid_visits)
+
+
+def test_load_visits_rejects_missing_patient_id(valid_visits):
+    frame = pd.read_csv(valid_visits)
+    frame.loc[0, "patient_id"] = None
+    frame.to_csv(valid_visits, index=False)
+    with pytest.raises(ValueError, match="patient_id.*missing"):
+        load_visits(valid_visits)
+
+
+def test_load_visits_rejects_non_binary_readmission_flag(valid_visits):
+    frame = pd.read_csv(valid_visits)
+    frame.loc[0, "readmitted_30d"] = 2
+    frame.to_csv(valid_visits, index=False)
+    with pytest.raises(ValueError, match="only 0 or 1"):
+        load_visits(valid_visits)
+
+
+def test_load_visits_rejects_inconsistent_patient_attributes(valid_visits):
+    frame = pd.read_csv(valid_visits)
+    frame.loc[1, "city"] = "Different city"
+    frame.to_csv(valid_visits, index=False)
+    with pytest.raises(ValueError, match="conflicting columns.*city"):
         load_visits(valid_visits)
 
 
