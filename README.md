@@ -1,58 +1,71 @@
 # Healthcare Data Analysis Capstone
 
-An educational healthcare analytics project combining Python, SQL and Power BI to explore patient visits, diagnoses, departments, costs and readmissions.
+An educational healthcare analytics project combining Python, SQL, SQLite, Streamlit and Power BI to explore visit volume, diagnoses, departments and recorded costs.
 
-## Tools
+> **Scope:** This is a descriptive analytics project, not a clinical decision-support or diagnostic system.
 
-- Python: pandas, SQLAlchemy and Jupyter Notebook
-- Database: SQLite
-- BI: Power BI Desktop
-- Optional dashboard: Streamlit and Plotly
+## Technology
 
-## Files currently in this repository
+- Python, pandas and SQLAlchemy
+- SQLite for local relational storage
+- Streamlit and Plotly for an interactive dashboard
+- SQL for aggregation and analysis
+- Jupyter Notebook and Power BI Desktop for exploratory/BI work
+
+## Repository structure
 
 | File | Purpose |
 |---|---|
-| `healthcare_capstone.csv` | Main visit-level dataset |
-| `patients_table.csv` | Patient dimension data |
-| `healthcare_projecgt.ipynb` | Exploratory analysis notebook (original filename retained) |
-| `python.txt` | Python/SQLAlchemy analysis examples |
-| `SQL_quer.txt` | Database setup code and example SQL queries (mixed legacy notes) |
-| `streamlit app.py` | Streamlit dashboard source |
+| `healthcare_capstone.csv` | Visit-level dataset |
+| `patients_table.csv` | Patient-level dimension data |
+| `setup_database.py` | Validates the CSV and builds SQLite tables |
+| `app.py` | Standard Streamlit dashboard entry point |
+| `streamlit app.py` | Original dashboard file retained for reference |
+| `sql/queries.sql` | Example SQLite analysis queries |
+| `healthcare_projecgt.ipynb` | Original exploratory notebook |
 | `Healthcare_analysis.pbix` | Power BI report |
+| `tests/` | Automated tests for validation and database creation |
+| `.github/workflows/ci.yml` | GitHub Actions syntax and test checks |
 
-## Set up the SQLite database
+## Run locally
 
-Create a virtual environment and install the packages:
+Python 3.10 or newer is recommended.
 
 ```bash
 python -m venv .venv
 # Windows: .venv\\Scripts\\activate
 # macOS/Linux: source .venv/bin/activate
-python -m pip install pandas sqlalchemy streamlit plotly jupyter
-```
-
-From the repository root, create the database and tables:
-
-```bash
+python -m pip install -r requirements.txt
 python setup_database.py
+streamlit run app.py
 ```
 
-Then launch the dashboard:
+The database is generated locally as `healthcare.db` and is excluded from version control.
+
+## Run tests
 
 ```bash
-streamlit run "streamlit app.py"
+python -m pip install -r requirements-dev.txt
+pytest -q
 ```
 
-Open `healthcare_projecgt.ipynb` in Jupyter to explore the analysis. Open the PBIX file with Power BI Desktop.
+The tests use a small synthetic fixture to verify CSV validation, date and ID checks, and SQLite table creation. They do not make claims about clinical outcomes or validate the Power BI report.
 
-## SQL analysis questions
+## SQL examples
 
-The project includes examples for monthly visit volume, common diagnoses, department-level cost, 30-day readmission, age-group readmission and rolling monthly cost. The query notes are being separated from the original Python setup notes as part of the repository cleanup.
+The `sql/queries.sql` file includes example queries for monthly visit counts, common diagnoses, department costs and readmission summaries. Review the source column definitions and missing-value conventions before interpreting any metric.
 
-## Limitations and responsible use
+## Data privacy and responsible use
 
-This is a learning project, not a clinical decision-support system. Do not use its outputs to diagnose, treat or make decisions about individual patients. Confirm data permissions and remove direct identifiers before publishing datasets. Metrics and business conclusions should be calculated from the committed data and validated before being reported.
+- Use only data that you are authorised to process and publish.
+- The repository dataset contains patient-like identifiers and demographic/health-related fields. Confirm its provenance, licence and de-identification status before making the repository public.
+- Do not use this project to diagnose, treat, triage or make decisions about individual patients.
+- Aggregate associations are descriptive and do not establish causation.
+- Any readmission metric must be interpreted in light of the dataset's definition and completeness.
+
+## Validation status
+
+Automated unit tests and GitHub Actions checks have been added. The dashboard should still be run locally against the committed CSV, and the original notebook and Power BI report should be reviewed for reproducibility before claiming end-to-end validation. No clinical or business performance claims are asserted in this README.
 
 ## Author
 
