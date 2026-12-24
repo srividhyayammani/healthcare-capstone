@@ -4,3 +4,5 @@ __pycache__/
 healthcare.db
 *.sqlite
 .streamlit/secrets.toml
+# Generated fictional demo records stay local
+/data/synthetic/
