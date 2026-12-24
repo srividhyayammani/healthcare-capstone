@@ -41,7 +41,7 @@ def test_load_visits_rejects_duplicate_visit_ids(valid_visits):
     frame = pd.read_csv(valid_visits)
     frame.loc[1, "visit_id"] = frame.loc[0, "visit_id"]
     frame.to_csv(valid_visits, index=False)
-    with pytest.raises(ValueError, match="unique values"):
+    with pytest.raises(ValueError, match="unique, non-missing values"):
         load_visits(valid_visits)
 
 
