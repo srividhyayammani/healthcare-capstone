@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+healthcare.db
+*.sqlite
+.streamlit/secrets.toml
+# Generated fictional demo records stay local
+/data/synthetic/
