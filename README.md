@@ -1,31 +1,28 @@
 # Healthcare Data Analysis Capstone
 
-An educational healthcare analytics project combining Python, SQL, SQLite, Streamlit and Power BI to explore visit volume, diagnoses, departments and recorded costs.
+An educational healthcare analytics project combining Python, SQL, SQLite, Streamlit and Power BI to explore fictional visit volume, diagnoses, departments and recorded costs.
 
-> **Scope:** This is a descriptive analytics project, not a clinical decision-support or diagnostic system.
+> **Data notice:** The demo dataset is generated locally by `generate_synthetic_data.py`. Every record is fictional and is not derived from real patient records. This project is for descriptive analytics only, not clinical decision support or diagnosis.
 
 ## Technology
 
-- Python, pandas and SQLAlchemy
+- Python, pandas, NumPy and SQLAlchemy
 - SQLite for local relational storage
 - Streamlit and Plotly for an interactive dashboard
 - SQL for aggregation and analysis
-- Jupyter Notebook and Power BI Desktop for exploratory/BI work
 
 ## Repository structure
 
 | File | Purpose |
 |---|---|
-| `healthcare_capstone.csv` | Visit-level dataset |
-| `patients_table.csv` | Patient-level dimension data |
-| `setup_database.py` | Validates the CSV and builds SQLite tables |
-| `app.py` | Standard Streamlit dashboard entry point |
-| `streamlit app.py` | Original dashboard file retained for reference |
+| `generate_synthetic_data.py` | Generates reproducible fictional visit records |
+| `setup_database.py` | Validates the generated CSV and builds SQLite tables |
+| `app.py` | Streamlit dashboard |
 | `sql/queries.sql` | Example SQLite analysis queries |
-| `healthcare_projecgt.ipynb` | Original exploratory notebook |
-| `Healthcare_analysis.pbix` | Power BI report |
-| `tests/` | Automated tests for validation and database creation |
-| `.github/workflows/ci.yml` | GitHub Actions syntax and test checks |
+| `tests/` | Automated validation and database tests |
+| `.github/workflows/ci.yml` | GitHub Actions checks |
+
+Generated CSV and SQLite files are local artifacts and are excluded from version control.
 
 ## Run locally
 
@@ -36,11 +33,16 @@ python -m venv .venv
 # Windows: .venv\\Scripts\\activate
 # macOS/Linux: source .venv/bin/activate
 python -m pip install -r requirements.txt
+python generate_synthetic_data.py
 python setup_database.py
 streamlit run app.py
 ```
 
-The database is generated locally as `healthcare.db` and is excluded from version control.
+The default generator creates 8,000 fictional visits for 1,967 fictional patient IDs using a fixed random seed. Change the size or seed with:
+
+```bash
+python generate_synthetic_data.py --rows 1000 --patients 250 --seed 7
+```
 
 ## Run tests
 
@@ -49,24 +51,22 @@ python -m pip install -r requirements-dev.txt
 pytest -q
 ```
 
-The tests use small synthetic fixtures to verify CSV validation, date and ID checks, patient-dimension consistency, readmission flags, and SQLite table creation. They do not validate clinical outcomes or the Power BI report.
+Tests use synthetic fixtures and do not validate clinical outcomes or a Power BI report.
 
 ## SQL examples
 
-The `sql/queries.sql` file includes example queries for monthly visit counts, common diagnoses, department costs and readmission summaries. Review the source column definitions and missing-value conventions before interpreting any metric. In particular, the meaning and observation window of `readmitted_30d` must be documented before interpreting it as a readmission rate.
+The `sql/queries.sql` file includes example queries for monthly visit counts, common diagnoses, department costs and readmission summaries. Generated values are artificial and must not be interpreted as clinical evidence, real-world prevalence, or operational benchmarks.
 
-## Data privacy and responsible use
+## Privacy and responsible use
 
-- The repository contains patient-like identifiers and demographic/health-related fields, including diagnoses, laboratory-like measurements and outcomes.
-- **Dataset provenance and licence are not documented in this repository.** Do not represent the records as real patient data or redistribute them as a public dataset without evidence that the data is synthetic or that you have explicit rights and appropriate de-identification.
-- If provenance and permission cannot be established, replace the committed records with a clearly labelled synthetic dataset before presenting this repository as a public healthcare-data portfolio project.
-- Use only data that you are authorised to process and publish.
+- The previous dataset's provenance could not be established. It has been removed from this project branch rather than represented as verified synthetic or authorised data.
+- The generator creates fictional identifiers and fictional attributes locally. Do not combine generated records with real patient data.
 - Do not use this project to diagnose, treat, triage or make decisions about individual patients.
-- Aggregate associations are descriptive and do not establish causation.
+- Aggregate patterns in artificial data do not establish clinical relationships or causation.
 
 ## Validation status
 
-Automated unit tests and GitHub Actions checks have been added. The dashboard should still be run locally against the committed CSV, and the original notebook and Power BI report should be reviewed for reproducibility before claiming end-to-end validation. No clinical or business performance claims are asserted in this README.
+Automated tests cover input validation and local database creation. Run the dashboard locally after generating the dataset. The original Power BI report and notebook are not included in this cleaned demo branch; do not claim they have been validated.
 
 ## Author
 
