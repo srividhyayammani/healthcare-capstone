@@ -11,7 +11,9 @@ DB_PATH = ROOT / "healthcare.db"
 REQUIRED_COLUMNS = {
     "patient_id", "age", "gender", "city", "insurance",
     "visit_id", "visit_date", "dept", "diag_desc", "cost",
+    "readmitted_30d",
 }
+PATIENT_COLUMNS = ["age", "gender", "city", "insurance"]
 
 
 def load_visits(csv_path=CSV_PATH):
@@ -41,6 +43,25 @@ def load_visits(csv_path=CSV_PATH):
     if visits["visit_id"].duplicated().any():
         raise ValueError("Column 'visit_id' must contain unique values.")
 
+    if visits["patient_id"].isna().any():
+        raise ValueError("Column 'patient_id' contains missing values.")
+
+    readmission = pd.to_numeric(visits["readmitted_30d"], errors="coerce")
+    if readmission.isna().any() or not readmission.isin([0, 1]).all():
+        raise ValueError("Column 'readmitted_30d' must contain only 0 or 1.")
+
+    # A patient dimension must not silently select arbitrary demographics
+    # when the same patient has conflicting values across visit records.
+    conflicts = [
+        column for column in PATIENT_COLUMNS
+        if visits.groupby("patient_id")[column].nunique(dropna=False).gt(1).any()
+    ]
+    if conflicts:
+        raise ValueError(
+            "Patient attributes must be consistent across visits; "
+            f"conflicting columns: {conflicts}"
+        )
+
     return visits
 
 
@@ -49,7 +70,7 @@ def create_database(csv_path=CSV_PATH, db_path=DB_PATH):
     visits = load_visits(csv_path)
     db_path = Path(db_path)
     db_path.parent.mkdir(parents=True, exist_ok=True)
-    patients = visits[["patient_id", "age", "gender", "city", "insurance"]].drop_duplicates(
+    patients = visits[["patient_id", *PATIENT_COLUMNS]].drop_duplicates(
         subset=["patient_id"]
     )
 
