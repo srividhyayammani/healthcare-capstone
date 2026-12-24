@@ -49,19 +49,20 @@ python -m pip install -r requirements-dev.txt
 pytest -q
 ```
 
-The tests use a small synthetic fixture to verify CSV validation, date and ID checks, and SQLite table creation. They do not make claims about clinical outcomes or validate the Power BI report.
+The tests use small synthetic fixtures to verify CSV validation, date and ID checks, patient-dimension consistency, readmission flags, and SQLite table creation. They do not validate clinical outcomes or the Power BI report.
 
 ## SQL examples
 
-The `sql/queries.sql` file includes example queries for monthly visit counts, common diagnoses, department costs and readmission summaries. Review the source column definitions and missing-value conventions before interpreting any metric.
+The `sql/queries.sql` file includes example queries for monthly visit counts, common diagnoses, department costs and readmission summaries. Review the source column definitions and missing-value conventions before interpreting any metric. In particular, the meaning and observation window of `readmitted_30d` must be documented before interpreting it as a readmission rate.
 
 ## Data privacy and responsible use
 
+- The repository contains patient-like identifiers and demographic/health-related fields, including diagnoses, laboratory-like measurements and outcomes.
+- **Dataset provenance and licence are not documented in this repository.** Do not represent the records as real patient data or redistribute them as a public dataset without evidence that the data is synthetic or that you have explicit rights and appropriate de-identification.
+- If provenance and permission cannot be established, replace the committed records with a clearly labelled synthetic dataset before presenting this repository as a public healthcare-data portfolio project.
 - Use only data that you are authorised to process and publish.
-- The repository dataset contains patient-like identifiers and demographic/health-related fields. Confirm its provenance, licence and de-identification status before making the repository public.
 - Do not use this project to diagnose, treat, triage or make decisions about individual patients.
 - Aggregate associations are descriptive and do not establish causation.
-- Any readmission metric must be interpreted in light of the dataset's definition and completeness.
 
 ## Validation status
 
