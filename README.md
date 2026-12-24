@@ -30,7 +30,7 @@ Python 3.10 or newer is recommended.
 
 ```bash
 python -m venv .venv
-# Windows: .venv\\Scripts\\activate
+# Windows: .venv\Scripts\activate
 # macOS/Linux: source .venv/bin/activate
 python -m pip install -r requirements.txt
 python generate_synthetic_data.py
