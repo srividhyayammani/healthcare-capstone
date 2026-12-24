@@ -1,6 +1,6 @@
 # Healthcare Data Analysis Capstone
 
-An educational healthcare analytics project combining Python, SQL, SQLite, Streamlit and Power BI to explore fictional visit volume, diagnoses, departments and recorded costs.
+An educational healthcare analytics project combining Python, SQL, SQLite and Streamlit to explore fictional visit volume, diagnoses, departments and recorded costs.
 
 > **Data notice:** The demo dataset is generated locally by `generate_synthetic_data.py`. Every record is fictional and is not derived from real patient records. This project is for descriptive analytics only, not clinical decision support or diagnosis.
 
