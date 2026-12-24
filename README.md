@@ -66,7 +66,7 @@ The `sql/queries.sql` file includes example queries for monthly visit counts, co
 
 ## Validation status
 
-Automated tests cover input validation and local database creation. Run the dashboard locally after generating the dataset. The original Power BI report and notebook are not included in this cleaned demo branch; do not claim they have been validated.
+Automated tests cover input validation and local database creation. Run the dashboard locally after generating the dataset. The previous Power BI report and notebook are excluded from this cleaned demo branch pending a privacy and provenance review. They should only be restored after confirming they contain no unverified source records or embedded sensitive data.
 
 ## Author
 
